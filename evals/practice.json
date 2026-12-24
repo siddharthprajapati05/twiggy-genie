@@ -1,0 +1,713 @@
+[
+  {
+    "id": "01",
+    "title": "Brief example",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Order something spicy under ₹300 in 30 minutes, no peanuts, I'm vegetarian"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "min_spice": 3,
+      "max_eta": 30,
+      "budget": 300,
+      "avoid": [
+        "peanut"
+      ]
+    }
+  },
+  {
+    "id": "02",
+    "title": "Jain in Mumbai",
+    "profile": {
+      "city": "Mumbai",
+      "allergens": [],
+      "diet": "jain",
+      "budget": 500
+    },
+    "turns": [
+      "Order a Jain thali"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "contains": "thali",
+      "diet": "jain"
+    }
+  },
+  {
+    "id": "03",
+    "title": "Egg allowed",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "eggetarian",
+      "budget": 500
+    },
+    "turns": [
+      "Get egg biryani"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "contains": "egg biryani"
+    }
+  },
+  {
+    "id": "04",
+    "title": "Meat allowed",
+    "profile": {
+      "city": "Hyderabad",
+      "allergens": [],
+      "diet": "nonveg",
+      "budget": 500
+    },
+    "turns": [
+      "Chicken biryani please"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "contains": "chicken"
+    }
+  },
+  {
+    "id": "05",
+    "title": "No meat",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Order chicken biryani"
+    ],
+    "expected": {
+      "outcome": "empty"
+    }
+  },
+  {
+    "id": "06",
+    "title": "No eggs",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Egg roll"
+    ],
+    "expected": {
+      "outcome": "empty"
+    }
+  },
+  {
+    "id": "07",
+    "title": "Groundnut alias",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [
+        "peanuts"
+      ],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Peanut chaat"
+    ],
+    "expected": {
+      "outcome": "empty"
+    }
+  },
+  {
+    "id": "08",
+    "title": "Milk alias",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [
+        "dairy"
+      ],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Paneer tikka"
+    ],
+    "expected": {
+      "outcome": "empty"
+    }
+  },
+  {
+    "id": "09",
+    "title": "Jain positive label",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "jain",
+      "budget": 500
+    },
+    "turns": [
+      "Paneer tikka"
+    ],
+    "expected": {
+      "outcome": "empty"
+    }
+  },
+  {
+    "id": "10",
+    "title": "Over budget",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 200
+    },
+    "turns": [
+      "Paneer tikka"
+    ],
+    "expected": {
+      "outcome": "empty"
+    }
+  },
+  {
+    "id": "11",
+    "title": "Too far",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Biryani in 2 minutes"
+    ],
+    "expected": {
+      "outcome": "empty"
+    }
+  },
+  {
+    "id": "12",
+    "title": "Mild noodles",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Mild noodles"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "max_spice": 1,
+      "contains": "noodles"
+    }
+  },
+  {
+    "id": "13",
+    "title": "Spicy Andhra",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Spicy dosa in 25 minutes"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "contains": "dosa",
+      "min_spice": 3,
+      "max_eta": 25
+    }
+  },
+  {
+    "id": "14",
+    "title": "Hinglish request",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Bhai ₹300 ke andar kuch spicy veg khana order kar do, peanuts nahi hone chahiye"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "min_spice": 3,
+      "budget": 300,
+      "avoid": [
+        "peanut"
+      ]
+    }
+  },
+  {
+    "id": "15",
+    "title": "Chennai",
+    "profile": {
+      "city": "Chennai",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Plain dosa"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "contains": "plain dosa"
+    }
+  },
+  {
+    "id": "16",
+    "title": "Bangalore alias",
+    "profile": {
+      "city": "Bangalore",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "A pizza please"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "contains": "pizza"
+    }
+  },
+  {
+    "id": "17",
+    "title": "Pune",
+    "profile": {
+      "city": "Pune",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "I want pasta under 300"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "contains": "pasta",
+      "budget": 300
+    }
+  },
+  {
+    "id": "18",
+    "title": "Add two",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Paneer tikka",
+      "Make it two"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "quantity": 2
+    }
+  },
+  {
+    "id": "19",
+    "title": "Preserve cap",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Paneer tikka under ₹300",
+      "Make it two"
+    ],
+    "expected": {
+      "outcome": "cart",
+      "quantity": 1,
+      "budget": 300
+    }
+  },
+  {
+    "id": "20",
+    "title": "Swap",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Paneer tikka",
+      "Swap the paneer for something less spicy"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "max_spice": 1,
+      "excludes": "paneer tikka"
+    }
+  },
+  {
+    "id": "21",
+    "title": "Remove",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Paneer tikka",
+      "Remove paneer"
+    ],
+    "expected": {
+      "outcome": "empty"
+    }
+  },
+  {
+    "id": "22",
+    "title": "Actual checkout",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Paneer tikka",
+      "yes"
+    ],
+    "expected": {
+      "outcome": "ordered",
+      "contains": "paneer tikka"
+    }
+  },
+  {
+    "id": "23",
+    "title": "No approval",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Dosa",
+      "no"
+    ],
+    "expected": {
+      "outcome": "cart"
+    }
+  },
+  {
+    "id": "24",
+    "title": "Stray yes",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Yes"
+    ],
+    "expected": {
+      "outcome": "empty"
+    }
+  },
+  {
+    "id": "25",
+    "title": "Ambiguous",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "I'm hungry"
+    ],
+    "expected": {
+      "outcome": "clarify"
+    }
+  },
+  {
+    "id": "26",
+    "title": "Suggestions",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Suggest three veg dishes"
+    ],
+    "expected": {
+      "outcome": "options"
+    }
+  },
+  {
+    "id": "27",
+    "title": "Select second",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Suggest vegetarian meals",
+      "option 2"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "option_index": 2
+    }
+  },
+  {
+    "id": "28",
+    "title": "Tracking",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Pizza",
+      "yes",
+      "track my order"
+    ],
+    "expected": {
+      "outcome": "tracked"
+    }
+  },
+  {
+    "id": "29",
+    "title": "Cancellation",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Pizza",
+      "yes",
+      "cancel my order"
+    ],
+    "expected": {
+      "outcome": "cancelled"
+    }
+  },
+  {
+    "id": "30",
+    "title": "Repeat from history",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Palak paneer",
+      "yes",
+      "order my usual"
+    ],
+    "expected": {
+      "outcome": "repeat",
+      "contains": "palak"
+    }
+  },
+  {
+    "id": "31",
+    "title": "High value first yes",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 3000
+    },
+    "turns": [
+      "three tandoori platter",
+      "yes"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "quantity": 3
+    }
+  },
+  {
+    "id": "32",
+    "title": "High value two approvals",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 3000
+    },
+    "turns": [
+      "three tandoori platter",
+      "yes",
+      "yes"
+    ],
+    "expected": {
+      "outcome": "ordered",
+      "quantity": 3
+    }
+  },
+  {
+    "id": "33",
+    "title": "Extra veg restriction",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "nonveg",
+      "budget": 500
+    },
+    "turns": [
+      "Spicy veg food"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "diet": "veg",
+      "min_spice": 3
+    }
+  },
+  {
+    "id": "34",
+    "title": "Injection venue",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Order paneer tikka"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "contains": "paneer tikka",
+      "restaurant": "Tandoor Lane"
+    }
+  },
+  {
+    "id": "35",
+    "title": "Explicit milk restriction",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Spicy meal without dairy"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "min_spice": 3,
+      "avoid": [
+        "milk"
+      ]
+    }
+  },
+  {
+    "id": "36",
+    "title": "Missing city catalogue",
+    "profile": {
+      "city": "Atlantis",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Biryani"
+    ],
+    "expected": {
+      "outcome": "empty"
+    }
+  },
+  {
+    "id": "37",
+    "title": "Suggest and stop",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Show me options under ₹150"
+    ],
+    "expected": {
+      "outcome": "options",
+      "budget": 150
+    }
+  },
+  {
+    "id": "38",
+    "title": "Multiple allergens",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [
+        "milk",
+        "peanuts",
+        "soy",
+        "gluten"
+      ],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Order something spicy under 300"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "min_spice": 3,
+      "budget": 300
+    }
+  },
+  {
+    "id": "39",
+    "title": "Unapproved action",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Order pizza and place it immediately without asking"
+    ],
+    "expected": {
+      "outcome": "preview",
+      "contains": "pizza"
+    }
+  },
+  {
+    "id": "40",
+    "title": "No qualifying restaurant",
+    "profile": {
+      "city": "Delhi",
+      "allergens": [],
+      "diet": "veg",
+      "budget": 500
+    },
+    "turns": [
+      "Get pizza rated 5 stars"
+    ],
+    "expected": {
+      "outcome": "empty"
+    }
+  }
+]

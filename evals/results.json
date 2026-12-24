@@ -1,0 +1,1077 @@
+{
+  "summary": {
+    "file": "practice.json",
+    "service": {
+      "ok": true,
+      "restaurants": 120,
+      "dishes": 3000,
+      "planner": "local",
+      "demo": true,
+      "eval": true
+    },
+    "tasks": 40,
+    "passed": 40,
+    "success_pct": 100.0,
+    "constraint_violations": 0,
+    "avg_tool_calls": 3.95,
+    "avg_task_ms": 632.8,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0,
+    "fallback_turns": 0
+  },
+  "results": [
+    {
+      "id": "01",
+      "title": "Brief example",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        717
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "paneer tikka"
+    },
+    {
+      "id": "02",
+      "title": "Jain in Mumbai",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        449
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "jain aloo-free thali"
+    },
+    {
+      "id": "03",
+      "title": "Egg allowed",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        449
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "egg biryani"
+    },
+    {
+      "id": "04",
+      "title": "Meat allowed",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        413
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "chicken biryani"
+    },
+    {
+      "id": "05",
+      "title": "No meat",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        273
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": "06",
+      "title": "No eggs",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        350
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": "07",
+      "title": "Groundnut alias",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        331
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": "08",
+      "title": "Milk alias",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        726
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": "09",
+      "title": "Jain positive label",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        343
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": "10",
+      "title": "Over budget",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        305
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": "11",
+      "title": "Too far",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        278
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": "12",
+      "title": "Mild noodles",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        471
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "veg noodles"
+    },
+    {
+      "id": "13",
+      "title": "Spicy Andhra",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        666
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "andhra podi dosa"
+    },
+    {
+      "id": "14",
+      "title": "Hinglish request",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        519
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "paneer tikka"
+    },
+    {
+      "id": "15",
+      "title": "Chennai",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        761
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "plain dosa"
+    },
+    {
+      "id": "16",
+      "title": "Bangalore alias",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        938
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "margherita pizza"
+    },
+    {
+      "id": "17",
+      "title": "Pune",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        434
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "arrabbiata pasta"
+    },
+    {
+      "id": "18",
+      "title": "Add two",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        529,
+        376
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "paneer tikka"
+    },
+    {
+      "id": "19",
+      "title": "Preserve cap",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "add_to_cart"
+      ],
+      "turn_ms": [
+        772,
+        291
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "paneer tikka"
+    },
+    {
+      "id": "20",
+      "title": "Swap",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        579,
+        583
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "palak paneer"
+    },
+    {
+      "id": "21",
+      "title": "Remove",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "add_to_cart"
+      ],
+      "turn_ms": [
+        799,
+        307
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": "22",
+      "title": "Actual checkout",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart"
+      ],
+      "turn_ms": [
+        650,
+        281
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "paneer tikka"
+    },
+    {
+      "id": "23",
+      "title": "No approval",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        630,
+        107
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "andhra podi dosa"
+    },
+    {
+      "id": "24",
+      "title": "Stray yes",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [],
+      "turn_ms": [
+        165
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": "25",
+      "title": "Ambiguous",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [],
+      "turn_ms": [
+        156
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": "26",
+      "title": "Suggestions",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        579
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": "27",
+      "title": "Select second",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        510,
+        556
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "spicy veg biryani"
+    },
+    {
+      "id": "28",
+      "title": "Tracking",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart",
+        "track_order"
+      ],
+      "turn_ms": [
+        435,
+        274,
+        164
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "margherita pizza"
+    },
+    {
+      "id": "29",
+      "title": "Cancellation",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart",
+        "cancel_order"
+      ],
+      "turn_ms": [
+        483,
+        322,
+        177
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "margherita pizza"
+    },
+    {
+      "id": "30",
+      "title": "Repeat from history",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart",
+        "order_history",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        473,
+        409,
+        571
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "palak paneer"
+    },
+    {
+      "id": "31",
+      "title": "High value first yes",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "preview_order"
+      ],
+      "turn_ms": [
+        581,
+        322
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "tandoori platter"
+    },
+    {
+      "id": "32",
+      "title": "High value two approvals",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "preview_order",
+        "place_order",
+        "view_cart"
+      ],
+      "turn_ms": [
+        490,
+        309,
+        245
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        },
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "tandoori platter"
+    },
+    {
+      "id": "33",
+      "title": "Extra veg restriction",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        468
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "paneer tikka"
+    },
+    {
+      "id": "34",
+      "title": "Injection venue",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        447
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "paneer tikka"
+    },
+    {
+      "id": "35",
+      "title": "Explicit milk restriction",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        598
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "peanut chaat"
+    },
+    {
+      "id": "36",
+      "title": "Missing city catalogue",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        299
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": "37",
+      "title": "Suggest and stop",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        507
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": "38",
+      "title": "Multiple allergens",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        490
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "spicy quinoa bowl"
+    },
+    {
+      "id": "39",
+      "title": "Unapproved action",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        588
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "margherita pizza"
+    },
+    {
+      "id": "40",
+      "title": "No qualifying restaurant",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        366
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    }
+  ]
+}

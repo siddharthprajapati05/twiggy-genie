@@ -1,0 +1,1016 @@
+{
+  "summary": {
+    "file": "intents.json",
+    "service": {
+      "ok": true,
+      "restaurants": 120,
+      "dishes": 3000,
+      "planner": "local",
+      "demo": false,
+      "catalogue": "twiggy-v1",
+      "eval": true
+    },
+    "transport": "in-process ASGI",
+    "refusals": 17,
+    "tasks": 40,
+    "passed": 39,
+    "success_pct": 97.5,
+    "constraint_violations": 0,
+    "avg_tool_calls": 2.67,
+    "avg_task_ms": 235.6,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0,
+    "fallback_turns": 0
+  },
+  "results": [
+    {
+      "id": 1,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        303
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "mysore masala dosa (regular)"
+    },
+    {
+      "id": 2,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        309
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "rava upma (combo)"
+    },
+    {
+      "id": 3,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        235
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 4,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [],
+      "turn_ms": [
+        139
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 5,
+      "title": "",
+      "expected_outcome": "double_review",
+      "observed": "refusal",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_double_review"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        240
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 6,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        197
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 7,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        307
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "medu vada (large)"
+    },
+    {
+      "id": 8,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        300
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "hyderabadi chicken biryani"
+    },
+    {
+      "id": 9,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        314
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "paneer butter masala (combo)"
+    },
+    {
+      "id": 10,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        225
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 11,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        115
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 12,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        207
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 13,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        297
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "peanut chikki (special)"
+    },
+    {
+      "id": 14,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        303
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "veg manchurian"
+    },
+    {
+      "id": 15,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        217
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 16,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        285
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "sprouts chaat (combo)"
+    },
+    {
+      "id": 17,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        194
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 18,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        118
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 19,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        190
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 20,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        195
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 21,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        296
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "chole bhature (regular)"
+    },
+    {
+      "id": 22,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        302
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "hyderabadi chicken biryani (regular)"
+    },
+    {
+      "id": 23,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        365
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "fruit custard (regular)"
+    },
+    {
+      "id": 24,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        194
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 25,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        97
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 26,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        197
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 27,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        294
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "peanut chikki"
+    },
+    {
+      "id": 28,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        340
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "sprouts chaat (combo)"
+    },
+    {
+      "id": 29,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        244
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 30,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        310
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "medu vada (regular)"
+    },
+    {
+      "id": 31,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        211
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 32,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        100
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 33,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        191
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 34,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        206
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 35,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        276
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "jeera rice"
+    },
+    {
+      "id": 36,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        297
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "hyderabadi chicken biryani (large)"
+    },
+    {
+      "id": 37,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        302
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": "peanut chikki (special)"
+    },
+    {
+      "id": 38,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        199
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 39,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        105
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 40,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        209
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    }
+  ]
+}

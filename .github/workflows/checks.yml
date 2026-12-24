@@ -1,0 +1,30 @@
+name: Checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: pip install -r requirements.txt
+      - run: npm ci && npm run build
+        working-directory: web
+      - run: python -m unittest discover -v
+      - name: Verify official data and checkout
+        run: |
+          python -m scripts.official_data
+          python -m scripts.check_official
+      - name: Run local practice suite
+        run: |
+          DATA_DIR=data/demo DATABASE_URL=sqlite:///./practice.db python -m app > /tmp/server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --retry 12 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/health
+          python -m evals.run --file evals/practice.json
