@@ -78,6 +78,7 @@ def search(uid, f):
                 continue
             matches[rid].append(dict(d, eta=minutes, rating=r["rating"]))
         result = []
+        dish_limit = f.dishes_per_restaurant or (100 if f.restaurant_id else 3)
         for rid, items in matches.items():
             r = venues[rid]
             items.sort(key=lambda x: (x["eta"], x["price"], x["dish_id"]))
@@ -89,7 +90,7 @@ def search(uid, f):
                     },
                     is_open=open_now(r),
                     distance_km=round(distances[rid], 2),
-                    dishes=items[: 100 if f.restaurant_id else 3],
+                    dishes=items[:dish_limit],
                 )
             )
         result.sort(key=lambda x: (-x.rating, x.dishes[0].eta, x.restaurant_id))

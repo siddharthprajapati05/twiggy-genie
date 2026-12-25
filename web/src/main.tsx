@@ -9,6 +9,7 @@ import {
   Sandwich,
   IceCreamBowl,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   Clock3,
   CircleCheck,
@@ -298,6 +299,90 @@ function LineInfo({ d }: { d: Dish }) {
           ? "No listed allergens"
           : "Allergens unknown"}
     </small>
+  );
+}
+function DishChoices({
+  message,
+  cart,
+  busy,
+  send,
+}: {
+  message: Message;
+  cart: Cart;
+  busy: boolean;
+  send: (text: string) => void;
+}) {
+  const { selection, options = [] } = message;
+  if (!selection || selection.version !== cart.version) return null;
+  const shopping = selection.phase !== "browse";
+  return (
+    <div className={shopping ? "extras" : "dish-browser"}>
+      {shopping && (
+        <div className="extras-heading">
+          <Sparkles />
+          {options.length ? "Add to your meal" : "Your cart"}
+          <span>
+            ₹{Number((cart.budget - cart.total).toFixed(2))} left for this order
+          </span>
+        </div>
+      )}
+      {selection.max_price != null && (
+        <small>Up to ₹{selection.max_price} per dish</small>
+      )}
+      {!!options.length && (
+        <div className="options">
+          {options.map((d, j) => (
+            <button
+              disabled={busy}
+              key={d.dish_id}
+              onClick={() => send("Option " + (j + 1))}
+            >
+              {shopping && <Plus aria-hidden="true" />}
+              {shopping ? "Add " : `${j + 1}. `}
+              {d.name} · ₹{d.price}
+              <LineInfo d={d} />
+            </button>
+          ))}
+        </div>
+      )}
+      {selection.pages > 1 && (
+        <div className="dish-pages" role="group" aria-label="Browse dishes">
+          <button
+            disabled={busy || selection.page === 1}
+            onClick={() => send("Previous options")}
+          >
+            <ChevronLeft /> Previous
+          </button>
+          <small>
+            {selection.page} of {selection.pages}
+          </small>
+          <button disabled={busy} onClick={() => send("Show more")}>
+            {selection.page === selection.pages ? "Start over" : "Show more"}
+            <ChevronRight />
+          </button>
+        </div>
+      )}
+      {shopping && (
+        <div className="extras-actions">
+          {selection.phase === "more" && (
+            <button
+              className="primary"
+              disabled={busy}
+              onClick={() => send("Yes, add more")}
+            >
+              Yes, add more
+            </button>
+          )}
+          <button
+            className="outline"
+            disabled={busy}
+            onClick={() => send("No, review cart")}
+          >
+            No, review cart
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 const cuisines: Record<string, [typeof Store, string, string]> = {
@@ -769,6 +854,7 @@ function App() {
             if (!data.items.length) setInvite("");
           }
           if (kind === "options") reply = { ...reply, options: data };
+          if (kind === "selection") reply = { ...reply, selection: data };
           if (kind === "order")
             setOrders((old) => [
               data,
@@ -1097,19 +1183,13 @@ function App() {
                             </details>
                           )}
                           <div className="bubble">{m.text || "…"}</div>
-                          {m.options && i === messages.length - 1 && (
-                            <div className="options">
-                              {m.options.map((d, j) => (
-                                <button
-                                  disabled={busy}
-                                  key={j}
-                                  onClick={() => send("Option " + (j + 1))}
-                                >
-                                  {d.name}
-                                  <LineInfo d={d} />
-                                </button>
-                              ))}
-                            </div>
+                          {cart && i === messages.length - 1 && (
+                            <DishChoices
+                              message={m}
+                              cart={cart}
+                              busy={busy}
+                              send={send}
+                            />
                           )}
                         </div>
                       ))}

@@ -553,6 +553,71 @@ main {
 .options {
   margin-top: 12px;
 }
+.dish-browser .options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 188px), 1fr));
+  align-items: stretch;
+}
+.dish-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 12px;
+  color: var(--green);
+}
+.dish-pages button {
+  gap: 2px;
+  padding: 9px 4px;
+  font-size: 14px;
+}
+.dish-pages button:last-child {
+  background: #e1efda;
+  padding-inline: 10px;
+  border-radius: 12px;
+}
+.dish-pages button:disabled {
+  opacity: 0.45;
+}
+.extras {
+  margin-top: 12px;
+  padding: 14px;
+  background: #f1f6e9;
+  border: 1px solid #dce8ce;
+  border-radius: 16px;
+}
+.extras-heading,
+.extras-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+  font-weight: 700;
+}
+.extras-heading span {
+  margin-left: auto;
+  font-size: 13px;
+}
+.extras .options button {
+  background: var(--paper);
+  flex: 1 1 175px;
+  min-width: 0;
+  padding: 10px 12px;
+}
+.extras .options svg {
+  width: 16px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.extras-actions {
+  margin-top: 12px;
+}
+.extras-actions button {
+  font-size: 14px;
+  min-height: 42px;
+}
 .message {
   margin: 0 0 22px;
   line-height: 1.55;

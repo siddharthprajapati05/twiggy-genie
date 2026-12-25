@@ -80,6 +80,7 @@ def search_restaurants(
     max_spice: int = 5,
     limit: int = 10,
     restaurant_id: str | None = None,
+    dishes_per_restaurant: int | None = None,
 ) -> Results:
     """Search open restaurants and safe dishes. Rupees, minutes, spice 0–5. Supply any extra constraints again when adding."""
     args = locals().copy()

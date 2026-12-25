@@ -20,6 +20,7 @@ class Plan(BaseModel):
     diet: Diet | None = None
     allergens: list[str] = Field(default_factory=list, max_length=30)
     budget: float | None = Field(None, gt=0)
+    max_price: float | None = Field(None, gt=0)
     max_eta: int | None = Field(None, ge=1)
     min_spice: int = Field(0, ge=0, le=5)
     max_spice: int = Field(5, ge=0, le=5)
@@ -137,9 +138,16 @@ def local(text):
     ):
         p.action = "view"
     elif re.search(
-        r"suggest|recommend|options|show|find|what can|browse|menu|dikhao|batao", t
+        r"suggest|recommend|options|show|find|what can|browse|menu|dikhao|batao|"
+        r"\bgive (?:me )?(?:some |an? )?(?:items?|itmes?|dishes|food)\b|"
+        r"^\s*(?:items?|itmes?|dishes|food)\s+(?:under|below|within|upto|up to)\b", t
     ):
         p.action = "suggest"
+    # A price filter on a list of dishes doesn't lower the order budget.
+    if p.action == "suggest" and p.budget and not re.search(
+        r"\b(total|overall|combined|altogether|budget|cart|order|in all|together)\b", t
+    ):
+        p.max_price, p.budget = p.budget, None
     m = re.search(r"\b(" + FOOD + r")\b", key)
     if m:
         p.query = m[1].removesuffix("s") if m[1] == "peanuts" else m[1]
@@ -292,10 +300,14 @@ async def plan(text, prior):
         if call["name"] != "propose_operation":
             raise ValueError()
         result = Plan.model_validate(call["args"])
+        # The model may put a browsing price in its single budget field.
+        result.max_price = base.max_price
+        if base.max_price is not None:
+            result.budget = None
         # Generic descriptors are filters, not literal dish names.
         if not base.query and set(result.query.casefold().split()) <= {
             "something", "any", "food", "dish", "meal", "spicy", "mild",
-            "veg", "vegetarian", "jain",
+            "veg", "vegetarian", "jain", "item", "items", "itme", "itmes", "dishes",
         }:
             result.query = ""
         # Deterministic constraints are a lower bound on model restrictions.

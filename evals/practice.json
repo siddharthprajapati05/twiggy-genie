@@ -466,7 +466,8 @@
     },
     "turns": [
       "Suggest vegetarian meals",
-      "option 2"
+      "option 2",
+      "no"
     ],
     "expected": {
       "outcome": "preview",

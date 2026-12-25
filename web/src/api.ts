@@ -53,6 +53,13 @@ export type Message = {
   text: string;
   trace?: Trace[];
   options?: Dish[];
+  selection?: {
+    phase: "browse" | "more" | "choose";
+    version: number;
+    max_price?: number | null;
+    page: number;
+    pages: number;
+  };
 };
 export const token = () => sessionStorage.getItem("twiggy") || "";
 const config = (import.meta as any).env;

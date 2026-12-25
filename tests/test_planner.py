@@ -104,6 +104,23 @@ class Planner(unittest.TestCase):
             self.assertEqual(usage["output"], 9)
             self.assertEqual(choice.budget, 300)
             self.assertIn("peanut", choice.allergens)
+            # A provider's budget field must not turn a menu price into a cart limit.
+            menu, usage = asyncio.run(planner.plan("Show pizza options under ₹100", []))
+            self.assertEqual(usage["planner"], "gemini")
+            self.assertEqual(menu.action, "suggest")
+            self.assertEqual(menu.max_price, 100)
+            self.assertIsNone(menu.budget)
+
+    def test_item_price_and_cart_budget(self):
+        for message in ("give item under 100", "itme under ₹100", "show dishes below 100"):
+            choice = planner.local(message)
+            self.assertEqual(choice.action, "suggest")
+            self.assertEqual(choice.max_price, 100)
+            self.assertIsNone(choice.budget)
+        for message in ("Show items under ₹100 total", "Order something under ₹100"):
+            choice = planner.local(message)
+            self.assertEqual(choice.budget, 100)
+            self.assertIsNone(choice.max_price)
 
     def test_explicit_food(self):
         self.assertEqual(planner.local("Please order plain dosa").query, "plain dosa")

@@ -56,6 +56,7 @@ class Filters(Limits):
     min_spice: int = Field(0, ge=0, le=5)
     max_spice: int = Field(5, ge=0, le=5)
     limit: int = Field(10, ge=1, le=100)
+    dishes_per_restaurant: int | None = Field(None, ge=1, le=100)
     restaurant_id: str | None = None
     include_closed: bool = False
 

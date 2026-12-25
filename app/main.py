@@ -204,8 +204,14 @@ async def follow(oid: str, uid=user):
 
 @app.get("/api/chat")
 def conversation(uid=user):
+    from .agent import visible_offer
+
     with account(uid) as (_, u):
-        return {"messages": u.chat.get("messages", [])}
+        messages = list(u.chat.get("messages", []))
+        offer = u.chat.get("offer")
+        if messages and offer and offer["version"] == u.version:
+            messages[-1] = {**messages[-1], **visible_offer(offer)}
+        return {"messages": messages}
 
 
 @app.post("/api/chat", dependencies=limited)

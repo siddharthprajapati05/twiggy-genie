@@ -45,6 +45,10 @@ NO = {
     "don't order",
     "do not order",
 }
+DONE_SHOPPING = {
+    "no", "no thanks", "no, thanks", "no, review cart", "no more", "nothing else",
+    "that's all", "thats all", "done", "nahi", "nahin",
+}
 
 
 def load(uid):
@@ -62,12 +66,48 @@ class Halt(Exception):
     pass
 
 
+def distinct_dishes(dishes, existing=()):
+    """Keep the first ranked match for each dish, ignoring size variants."""
+    def name(dish):
+        return re.sub(r"\s*\([^)]*\)$", "", dish["name"].casefold())
+
+    seen = {name(dish) for dish in existing}
+    unique = []
+    for dish in dishes:
+        key = name(dish)
+        if key not in seen:
+            unique.append(dish)
+            seen.add(key)
+    return unique
+
+
+def visible_offer(offer):
+    """Use the same numbered choices for the stream, reload and selection."""
+    size = 6 if offer["phase"] == "browse" else 3
+    dishes = offer["options"]
+    page = offer.get("page", 1)
+    return {
+        "options": dishes[(page - 1) * size : page * size],
+        "selection": {
+            "phase": offer["phase"], "version": offer["version"],
+            "max_price": offer.get("max_price"),
+            "page": page, "pages": max(1, (len(dishes) + size - 1) // size),
+        },
+    }
+
+
+def browse_key(key):
+    key = re.sub(r"^(?:give me|show me|suggest)\s+", "", key)
+    return re.sub(r"\b(?:items?|itmes?)\b", "items", key).replace("₹", "")
+
+
 class Agent:
     def __init__(self, state, profile, emit):
         self.state = state
         self.profile = profile
         self.emit = emit
         self.trace = []
+        self.item_limit = None
         self.usage = {"planner": "local", "input": 0, "output": 0}
 
     async def call(self, name, **args):
@@ -97,6 +137,8 @@ class Agent:
         return output
 
     async def preview(self, ack=None):
+        self.state.pop("shopping", None)
+        self.state.pop("offer", None)
         result = await self.call(
             "preview_order", **({"acknowledgement_id": ack} if ack else {})
         )
@@ -114,8 +156,64 @@ class Agent:
             return sentence + " Order place kar doon?"
         return sentence + " Shall I place the order?"
 
+    def show_offer(self, offer):
+        self.state["offer"] = offer
+        visible = visible_offer(offer)
+        dishes = visible["options"]
+        if dishes:
+            self.emit("options", dishes)
+        self.emit("selection", visible["selection"])
+        return dishes
+
+    def offer(self, cart, dishes, limits=None, quantity=1, phase="browse", request=None):
+        return self.show_offer({
+            "options": dishes, "version": cart["version"], "phase": phase,
+            "limits": limits or {}, "quantity": quantity, "request": request,
+            "max_price": self.item_limit,
+        })
+
+    @staticmethod
+    def describe_options(dishes):
+        return "  ".join(
+            f"{i}. {d['name']} · ₹{d['price']:g} · {d['eta']} min."
+            for i, d in enumerate(dishes, 1)
+        ) + " Which one would you like?"
+
+    async def anything_else(self, cart, added=None, choosing=False):
+        self.state["shopping"] = True
+        remaining = round(cart["budget"] - cart["total"], 2)
+        suggestions = []
+        if remaining > 0 and not cart["issue"]:
+            results = await self.call(
+                "search_restaurants", restaurant_id=cart["restaurant_id"],
+                max_price=min(remaining, self.item_limit or remaining),
+            )
+            dishes = [d for r in results["restaurants"] for d in r["dishes"]]
+            dishes.sort(key=lambda d: ("pani puri" not in d["name"].casefold(), d["price"]))
+            suggestions = distinct_dishes(dishes, cart["items"])
+        shown = self.offer(cart, suggestions, phase="choose" if choosing else "more")
+        summary = f"Cart total ₹{cart['total']:g}."
+        if added:
+            name = next(d["name"] for d in cart["items"] if d["dish_id"] == added)
+            summary = f"Added {name}. " + summary
+        if choosing:
+            if suggestions:
+                limit = f" up to ₹{self.item_limit:g} each" if self.item_limit else ""
+                return f"More from {cart['restaurant']}{limit}. " + self.describe_options(shown)
+            if self.item_limit and self.item_limit < remaining:
+                return (
+                    f"No other dishes at {cart['restaurant']} fit ₹{self.item_limit:g} each. "
+                    f"You have ₹{remaining:g} left for the order. Try a higher item price or say “no” to review."
+                )
+            return f"No new dishes fit your remaining ₹{remaining:g}. You can change a quantity or say “no” to review your cart."
+        if not suggestions:
+            summary += " No new dishes fit this cart right now."
+        return summary + " Anything else?"
+
     async def run(self, text, version):
         key = text.lower().strip(" .!?\n")
+        if re.fullmatch(r"yess+", key):
+            key = "yes"
         pending = self.state.pop("pending", None)
         hinglish = bool(
             re.search(
@@ -125,8 +223,36 @@ class Agent:
         )
         if hinglish:
             self.state["hinglish"] = True
-        choices = self.state.pop("choices", [])
-        limits = self.state.pop("choice_limits", {})
+        offer = self.state.pop("offer", {})
+        shopping = self.state.get("shopping", False)
+        if offer.get("version") == version:
+            self.item_limit = offer.get("max_price")
+        previous = key in {"previous", "back", "previous options", "previous page"}
+        more = re.fullmatch(
+            r"(?:show (?:me )?|give me )?(?:more|next|other|different|change|another)"
+            r"(?: (?:the )?(?:options|choices|items?|itmes?|dishes|suggestions|page))?"
+            r"|something else|what else|aur dikhao", key,
+        )
+        repeated = offer.get("request") == browse_key(key)
+        if previous or more or repeated:
+            if not offer or offer["version"] != version or not offer["options"]:
+                return "What would you like me to search for?"
+            selection = visible_offer(offer)["selection"]
+            pages = selection["pages"]
+            if pages == 1:
+                self.show_offer(offer)
+                return "These are the only matches. Would you like to try a different dish?"
+            page = selection["page"] + (-1 if previous else 1)
+            offer["page"] = (page - 1) % pages + 1
+            return self.describe_options(self.show_offer(offer))
+        if shopping and key in DONE_SHOPPING:
+            return await self.preview()
+        if shopping and (key in YES or key == "yes, add more"):
+            cart = await self.call("view_cart")
+            if not cart["items"]:
+                self.state.pop("shopping", None)
+                return "Your cart is empty. What would you like to eat?"
+            return await self.anything_else(cart, choosing=True)
         if key in YES:
             if not pending:
                 return "There’s no active preview. Would you like to review your cart first?"
@@ -142,6 +268,7 @@ class Agent:
         if key in NO or re.search(
             r"\b(do not|don't|never) (order|place|add|confirm)", key
         ):
+            self.state.pop("shopping", None)
             return "I stopped checkout. Your cart is unchanged."
         if re.search(
             r"\b(track|status|where is|where's|cancel (?:my|the|last|this|it|order))\b",
@@ -162,16 +289,22 @@ class Agent:
                 f"Order #{oid[-6:].upper()} is {o['status'].replace('_', ' ').lower()}."
             )
         pick = re.fullmatch(
-            r"(?:add |option |choose )?(?:the )?(1|2|3|first|second|third)(?: one)?",
+            r"(?:add |option |choose )?(?:the )?([1-6]|first|second|third|fourth|fifth|sixth)(?: one)?",
             key,
         )
-        if choices and pick:
-            ix = {"first": 0, "second": 1, "third": 2, "1": 0, "2": 1, "3": 2}[pick[1]]
+        if pick:
+            if not offer or offer["version"] != version:
+                return "Those options are out of date. Ask for fresh suggestions."
+            choices = visible_offer(offer)["options"]
+            ordinals = ("first", "second", "third", "fourth", "fifth", "sixth")
+            ix = int(pick[1]) - 1 if pick[1].isdigit() else ordinals.index(pick[1])
             if ix >= len(choices):
+                self.show_offer(offer)
                 return "Which listed option would you like?"
-            await self.call("add_to_cart", dish_id=choices[ix], constraints=limits,
-                            quantity=self.state.pop("choice_quantity", 1))
-            return await self.preview()
+            dish_id = choices[ix]["dish_id"]
+            cart = await self.call("add_to_cart", dish_id=dish_id,
+                                   constraints=offer["limits"], quantity=offer["quantity"])
+            return await self.anything_else(cart, dish_id)
         prior = [
             x["text"] for x in self.state.get("messages", []) if x["role"] == "user"
         ]
@@ -192,7 +325,7 @@ class Agent:
                 item["dish_id"] for o in orders for item in o["cart"]["items"]
             )
             did = counts.most_common(1)[0][0]
-            await self.call(
+            updated = await self.call(
                 "add_to_cart",
                 dish_id=did,
                 quantity=p.quantity,
@@ -200,6 +333,8 @@ class Agent:
                     **{k: getattr(p, k) for k in Limits.model_fields}
                 ).model_dump(),
             )
+            if shopping:
+                return await self.anything_else(updated, did)
             return (
                 "Your most frequent dish is back in the cart. " + await self.preview()
             )
@@ -223,7 +358,10 @@ class Agent:
                     constraints=constraints,
                 )
                 if not updated["items"]:
+                    self.state.pop("shopping", None)
                     return "Your cart is now empty."
+                if shopping:
+                    return await self.anything_else(updated)
                 return await self.preview()
             p.quantity = target["quantity"]
             if p.max_spice == 1:
@@ -249,6 +387,11 @@ class Agent:
         }
         if items and (not target or len(items) > 1):
             args["restaurant_id"] = cart["restaurant_id"]
+        if p.action == "suggest":
+            self.item_limit = p.max_price
+            if self.item_limit:
+                args["max_price"] = min(args["max_price"], self.item_limit)
+            args.update(limit=100, dishes_per_restaurant=100)
         results = (await self.call("search_restaurants", **args))["restaurants"]
         options = []
         for r in results:
@@ -295,32 +438,26 @@ class Agent:
             )
             if not p.query:
                 options.sort(key=lambda d: not re.search(favourite, d["name"], re.I))
-            shown = options[:3]
-            self.emit("options", shown)
-            self.state.update(
-                choices=[x["dish_id"] for x in shown], choice_limits=constraints,
-                choice_quantity=p.quantity,
+            shown = self.offer(
+                cart, distinct_dishes(options), constraints, p.quantity,
+                "choose" if shopping else "browse", browse_key(key),
             )
-            return (
-                "  ".join(
-                    f"{i}. {d['name']} · ₹{d['price']:g} · {d['eta']} min."
-                    for i, d in enumerate(shown, 1)
-                )
-                + " Which one would you like?"
-            )
+            return self.describe_options(shown)
         chosen = options[0]
         edit = (
             {"operation": "swap", "replace_dish_id": target["dish_id"]}
             if target
             else {}
         )
-        await self.call(
+        updated = await self.call(
             "add_to_cart",
             dish_id=chosen["dish_id"],
             quantity=p.quantity,
             constraints=constraints,
             **edit,
         )
+        if shopping or re.match(r"^(?:please )?add\b", key):
+            return await self.anything_else(updated, chosen["dish_id"])
         return await self.preview()
 
 
