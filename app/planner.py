@@ -60,9 +60,9 @@ NUM = {
 
 
 def local(text):
-    t = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text.casefold())
+    t = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text.casefold().replace("’", "'"))
     p = Plan()
-    t = re.sub(r"\b(biryani|dosa|pizza|burger|roll|dessert|thali|paratha|wrap|samosa)s\b", r"\1", t)
+    t = re.sub(r"\b(biryani|dosa|idli|pizza|burger|roll|dessert|thali|paratha|wrap|samosa)s\b", r"\1", t)
     # Keep a named venue separate from quantities and food keywords.
     venue = re.search(r"\bfrom\s+([\w &’'-]+?)(?=,|[.!?]|$|\s+(?:under|within|for|with|without|no)\b)", t)
     if venue and venue[1].strip() and venue[1].strip() not in ("there", "the menu"):
@@ -74,7 +74,9 @@ def local(text):
     )
     if m:
         p.budget = float(m[1] or m[2])
-        t = t[:m.start()] + " " + t[m.end():]
+        # Keep words such as "under" for browsing intent, mask only the amount.
+        amount = 1 if m[1] else 2
+        t = t[:m.start(amount)] + " " + t[m.end(amount):]
     m = re.search(r"(\d+)\s*(?:min|minute)", t)
     if m:
         p.max_eta = int(m[1])
