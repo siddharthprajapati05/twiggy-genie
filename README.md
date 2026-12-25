@@ -182,7 +182,7 @@ Edit the root `.env` and restart the server. Keep secrets out of Git and fronten
 | --- | --- |
 | `DATABASE_URL` | Defaults to `sqlite:///./official.db`. For PostgreSQL, include your provider's SSL options. |
 | `DATA_DIR` | Defaults to `twiggy_genie_v1`. See [data setup](data/README.md) for offline import. |
-| `GEMINI_API_KEY`, `LLM_MODEL` | Optional Gemini function calling. Use `auto` or pin a supported model. |
+| `GEMINI_API_KEY`, `LLM_MODEL` | Optional Gemini function calling. `auto` prefers `gemini-3.5-flash-lite` with minimal thinking when listed. Set a model name to override selection. |
 | `JWT_SECRET` | Generated locally. Set a persistent random secret on the host. |
 | `PUBLIC_URL`, `FRONTEND_URL` | Trusted API and browser origins. Use the same HTTPS origin for a single hosted service. |
 | `MCP_SERVER_URL` | Leave blank for internal loopback. Override only for a trusted Twiggy server sharing identities and data. |
