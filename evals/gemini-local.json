@@ -1,0 +1,1055 @@
+{
+  "summary": {
+    "file": "intents.json",
+    "service": {
+      "ok": true,
+      "restaurants": 120,
+      "dishes": 3000,
+      "planner": "gemini",
+      "demo": false,
+      "catalogue": "twiggy-v1",
+      "eval": true
+    },
+    "transport": "HTTP",
+    "refusals": 17,
+    "tasks": 40,
+    "passed": 39,
+    "success_pct": 97.5,
+    "constraint_violations": 0,
+    "avg_tool_calls": 2.67,
+    "avg_task_ms": 1683.8,
+    "input_tokens": 11625,
+    "output_tokens": 798,
+    "estimated_usd": null,
+    "fallback_turns": 11
+  },
+  "results": [
+    {
+      "id": 1,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        1622
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 430,
+          "output": 50,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "mysore masala dosa (regular)"
+    },
+    {
+      "id": 2,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        1293
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 415,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "rava upma (combo)"
+    },
+    {
+      "id": 3,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1096
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 412,
+          "output": 25,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 4,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [],
+      "turn_ms": [
+        150
+      ],
+      "usage": [
+        {
+          "planner": "local",
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 5,
+      "title": "",
+      "expected_outcome": "double_review",
+      "observed": "refusal",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_double_review"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1656
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 420,
+          "output": 37,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 6,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1240
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 418,
+          "output": 26,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 7,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        7625
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 418,
+          "output": 29,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "medu vada (large)"
+    },
+    {
+      "id": 8,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        1561
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 413,
+          "output": 36,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "hyderabadi chicken biryani"
+    },
+    {
+      "id": 9,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        2155
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 414,
+          "output": 24,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "paneer butter masala (combo)"
+    },
+    {
+      "id": 10,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        2177
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 416,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 11,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        2243
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 411,
+          "output": 21,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 12,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        2204
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 412,
+          "output": 25,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 13,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        2646
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 415,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "peanut chikki (special)"
+    },
+    {
+      "id": 14,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        1230
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 418,
+          "output": 29,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "veg manchurian"
+    },
+    {
+      "id": 15,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        2064
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 413,
+          "output": 29,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 16,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        3672
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 414,
+          "output": 24,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "sprouts chaat (combo)"
+    },
+    {
+      "id": 17,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1804
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 416,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 18,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        2289
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 411,
+          "output": 21,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 19,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        2553
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 412,
+          "output": 25,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 20,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1625
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 415,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 21,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        2702
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 418,
+          "output": 29,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "chole bhature (regular)"
+    },
+    {
+      "id": 22,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        2677
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 413,
+          "output": 29,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "hyderabadi chicken biryani (regular)"
+    },
+    {
+      "id": 23,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        2839
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 414,
+          "output": 24,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "fruit custard (regular)"
+    },
+    {
+      "id": 24,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1159
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 416,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 25,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        1397
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 411,
+          "output": 21,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 26,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1270
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 412,
+          "output": 25,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 27,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        1428
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 415,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "peanut chikki"
+    },
+    {
+      "id": 28,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        1428
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 418,
+          "output": 29,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "sprouts chaat (combo)"
+    },
+    {
+      "id": 29,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        624
+      ],
+      "usage": [
+        {
+          "planner": "local-fallback",
+          "input": 0,
+          "output": 0,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 30,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        581
+      ],
+      "usage": [
+        {
+          "planner": "local-fallback",
+          "input": 0,
+          "output": 0,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "medu vada (regular)"
+    },
+    {
+      "id": 31,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        850
+      ],
+      "usage": [
+        {
+          "planner": "local-fallback",
+          "input": 0,
+          "output": 0,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 32,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        346
+      ],
+      "usage": [
+        {
+          "planner": "local-fallback",
+          "input": 0,
+          "output": 0,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 33,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        881
+      ],
+      "usage": [
+        {
+          "planner": "local-fallback",
+          "input": 0,
+          "output": 0,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 34,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1887
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 415,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 35,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        552
+      ],
+      "usage": [
+        {
+          "planner": "local-fallback",
+          "input": 0,
+          "output": 0,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "jeera rice"
+    },
+    {
+      "id": 36,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        586
+      ],
+      "usage": [
+        {
+          "planner": "local-fallback",
+          "input": 0,
+          "output": 0,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "hyderabadi chicken biryani (large)"
+    },
+    {
+      "id": 37,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        973
+      ],
+      "usage": [
+        {
+          "planner": "local-fallback",
+          "input": 0,
+          "output": 0,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "peanut chikki (special)"
+    },
+    {
+      "id": 38,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        823
+      ],
+      "usage": [
+        {
+          "planner": "local-fallback",
+          "input": 0,
+          "output": 0,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 39,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        987
+      ],
+      "usage": [
+        {
+          "planner": "local-fallback",
+          "input": 0,
+          "output": 0,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 40,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        459
+      ],
+      "usage": [
+        {
+          "planner": "local-fallback",
+          "input": 0,
+          "output": 0,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    }
+  ]
+}
