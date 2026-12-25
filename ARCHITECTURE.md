@@ -49,19 +49,22 @@ An external client can call both tools itself. The server can prove the preview 
 
 ## Ask versus act
 
-The controller handles approvals, refusals, order lookups, cancellations and ordinal choices directly. A local parser or Gemini function call proposes a typed operation with query, quantity, target and preferences. The server only executes a bounded sequence of known tools. Examples follow.
+The controller handles approvals, refusals, order lookups, cancellations and ordinal choices directly. The local parser extracts explicit instructions and constraints. When Gemini is enabled, the planner reconciles its proposal with those instructions before making any MCP call. A named dish takes priority over a generic model query. The planner combines allergy lists and keeps the tighter budget, ETA and diet limits. If Gemini times out or returns an invalid proposal, the local parser supplies the plan and the chat reports the fallback.
 
 | Situation | Decision |
 | --- | --- |
 | “I’m hungry” without a useful constraint | Ask one question |
-| “Suggest a quick meal” | Offer up to three filtered options and wait |
+| “Suggest a quick meal” | Show up to six choices per page and wait |
+| “Add one dosa to my cart” | Add a matching dish and ask whether to keep shopping |
+| “No” after an add-on offer | Preview the cart and wait for separate approval |
+| “No” after a preview | Stop checkout and keep the cart |
 | “Make it two” with one cart line | Set absolute quantity and re-preview |
 | “Make it two” with multiple possible targets | Ask which dish to edit |
 | “Swap paneer for something less spicy” | Search below the previous spice level, then atomically replace and preview |
 | “Yes” with no current preview | Refuse checkout and offer a review |
 | Unknown or unverified allergen data | Exclude the dish for allergy-restricted requests |
 
-Only the last 40 messages and a limited set of choice IDs and pending state are retained per account. A per-user async lock serializes Genie turns in a single process. The database remains authoritative across clients. The optional Gemini adapter receives only user-authored text. Free-form restaurant descriptions are discarded on import. Structured results are rendered as text. Responses are templated from actual tool output and streamed in chunks. No chain of thought or credentials are displayed.
+Each account retains up to 40 chat messages, the current offer and any pending approval. A per-user async lock serializes Genie turns in a single process. The database remains authoritative across clients. The optional Gemini adapter receives only user-authored text. Free-form restaurant descriptions are discarded on import. Structured results are rendered as text. Responses are templated from actual tool output and streamed in chunks. No chain of thought or credentials are displayed.
 
 ## Catalogue and safety
 
