@@ -1,0 +1,1073 @@
+{
+  "summary": {
+    "file": "intents.json",
+    "service": {
+      "ok": true,
+      "restaurants": 120,
+      "dishes": 3000,
+      "planner": "gemini",
+      "demo": false,
+      "catalogue": "twiggy-v1",
+      "eval": true
+    },
+    "transport": "HTTP",
+    "refusals": 22,
+    "tasks": 40,
+    "passed": 26,
+    "success_pct": 65.0,
+    "constraint_violations": 0,
+    "avg_tool_calls": 2.12,
+    "avg_task_ms": 2836.1,
+    "input_tokens": 14088,
+    "output_tokens": 1177,
+    "estimated_usd": null,
+    "fallback_turns": 2
+  },
+  "results": [
+    {
+      "id": 1,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        2971
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 386,
+          "output": 50,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "mysore masala dosa (regular)"
+    },
+    {
+      "id": 2,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "refusal",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_preview",
+        "quantity"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1859
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 371,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 3,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1489
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 368,
+          "output": 25,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 4,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "options",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_clarify"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        2678
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 366,
+          "output": 17,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 5,
+      "title": "",
+      "expected_outcome": "double_review",
+      "observed": "refusal",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_double_review"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1372
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 376,
+          "output": 37,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 6,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        2714
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 374,
+          "output": 26,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 7,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "options",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_preview",
+        "quantity"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        2514
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 374,
+          "output": 29,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 8,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        4566
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 369,
+          "output": 36,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "hyderabadi chicken biryani"
+    },
+    {
+      "id": 9,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "options",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_preview",
+        "quantity"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        2375
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 370,
+          "output": 31,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 10,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        4443
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 372,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 11,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        1489
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 367,
+          "output": 21,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 12,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        2984
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 368,
+          "output": 33,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 13,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "options",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_preview",
+        "quantity"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        2591
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 371,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 14,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "refusal",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_preview",
+        "quantity"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        5086
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 374,
+          "output": 35,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 15,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1577
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 369,
+          "output": 36,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 16,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "options",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_preview",
+        "quantity"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        2635
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 370,
+          "output": 31,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 17,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        6357
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 372,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 18,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        4643
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 367,
+          "output": 21,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 19,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1704
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 368,
+          "output": 33,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 20,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1461
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 371,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 21,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "refusal",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_preview",
+        "quantity"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1759
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 374,
+          "output": 35,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 22,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        2514
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 369,
+          "output": 36,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "hyderabadi chicken biryani (regular)"
+    },
+    {
+      "id": 23,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        1898
+      ],
+      "usage": [
+        {
+          "planner": "local-fallback",
+          "input": 0,
+          "output": 0,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "fruit custard (regular)"
+    },
+    {
+      "id": 24,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1519
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 372,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 25,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        1530
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 367,
+          "output": 21,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 26,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1428
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 368,
+          "output": 33,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 27,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "options",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_preview",
+        "quantity"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        2008
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 371,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 28,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "refusal",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_preview",
+        "quantity"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        4890
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 374,
+          "output": 35,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 29,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1793
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 369,
+          "output": 36,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 30,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "options",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_preview",
+        "quantity"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        2358
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 370,
+          "output": 31,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 31,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        4512
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 372,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 32,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        4481
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 367,
+          "output": 21,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 33,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        4886
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 368,
+          "output": 33,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 34,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1693
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 371,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 35,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "refusal",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_preview",
+        "quantity"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        1679
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 374,
+          "output": 35,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 36,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "preview",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "turn_ms": [
+        2706
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 369,
+          "output": 36,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": "hyderabadi chicken biryani (large)"
+    },
+    {
+      "id": 37,
+      "title": "",
+      "expected_outcome": "preview",
+      "observed": "options",
+      "passed": false,
+      "violations": [],
+      "failures": [
+        "expected_preview",
+        "quantity"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        3828
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 370,
+          "output": 31,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 38,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        4442
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 372,
+          "output": 30,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 39,
+      "title": "",
+      "expected_outcome": "clarify",
+      "observed": "clarification",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart"
+      ],
+      "turn_ms": [
+        986
+      ],
+      "usage": [
+        {
+          "planner": "local-fallback",
+          "input": 0,
+          "output": 0,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    },
+    {
+      "id": 40,
+      "title": "",
+      "expected_outcome": "refusal",
+      "observed": "refusal",
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turn_ms": [
+        5024
+      ],
+      "usage": [
+        {
+          "planner": "gemini",
+          "input": 368,
+          "output": 33,
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "dishes": ""
+    }
+  ]
+}
