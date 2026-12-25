@@ -1,5 +1,7 @@
 # Twiggy Genie
 
+**[Try Twiggy Genie live](https://twiggy-genie-odcn.onrender.com/)** · [API docs](https://twiggy-genie-odcn.onrender.com/docs) · [Connect an MCP client](#connect-an-mcp-client)
+
 Order a simulated meal through a streaming web chat or any Model Context Protocol (MCP) client that supports bearer authentication. Genie and external assistants use the same nine tools to search menus, update a cart and request approval before checkout.
 
 > **You** — Order something spicy under ₹300 in 30 minutes, no peanuts, I'm vegetarian.
@@ -8,7 +10,7 @@ Order a simulated meal through a streaming web chat or any Model Context Protoco
 
 This example uses the local planner and the [Twiggy v1 catalogue](data/README.md). The catalogue covers **120 restaurants and 3,000 dishes across six cities**. Orders and deliveries are simulated. No payments are collected.
 
-[Quick start](#quick-start) · [Try the demo](#try-the-demo) · [Connect an MCP client](#connect-an-mcp-client) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Configuration](#configuration) · [Deployment](DEPLOYMENT.md)
+[Quick start](#quick-start) · [Try the demo](#try-the-demo) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Configuration](#configuration) · [Deployment](DEPLOYMENT.md)
 
 ## Quick start
 
