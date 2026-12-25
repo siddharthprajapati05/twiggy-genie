@@ -344,7 +344,9 @@ class Agent:
         constraints = Limits(
             **{k: getattr(p, k) for k in Limits.model_fields}
         ).model_dump()
-        if p.action in ("set", "remove", "swap") and (p.action != "swap" or items):
+        if p.action in ("set", "remove", "swap"):
+            if not items:
+                return "Your cart is empty. Which dish would you like to add?"
             matches = [x for x in items if p.target.casefold() in x["name"].casefold()]
             if len(matches) != 1:
                 return "Which dish in your cart should I change?"
@@ -364,8 +366,10 @@ class Agent:
                     return await self.anything_else(updated)
                 return await self.preview()
             p.quantity = target["quantity"]
-            if p.max_spice == 1:
-                p.max_spice = min(1, max(0, target["spice_level"] - 1))
+            if re.search(r"\b(less spicy|milder|kam teekha|kam spicy)\b", key):
+                if target["spice_level"] == 0:
+                    return "That dish already has the lowest spice level. Would you like a different mild dish?"
+                p.max_spice = min(p.max_spice, target["spice_level"] - 1)
         if p.quantity > 50 or p.quantity < 1:
             return "How many servings would you like, between 1 and 50?"
         cap = (
@@ -387,6 +391,9 @@ class Agent:
         }
         if items and (not target or len(items) > 1):
             args["restaurant_id"] = cart["restaurant_id"]
+        if target:
+            # The fastest three dishes can all be variants of the current dish.
+            args.update(limit=100, dishes_per_restaurant=100)
         if p.action == "suggest":
             self.item_limit = p.max_price
             if self.item_limit:
@@ -401,7 +408,8 @@ class Agent:
                 if p.diet == "nonveg" and d["diet"] != "nonveg":
                     continue
                 if p.query and not any(
-                    all(w in field.casefold() for w in p.query.casefold().split())
+                    all(re.search(r"\b" + re.escape(w) + r"s?\b", field.casefold())
+                        for w in p.query.casefold().split())
                     for field in (d["name"], r["cuisine"])
                 ):
                     continue
