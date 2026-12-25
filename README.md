@@ -145,16 +145,16 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for transaction boundaries, authenticatio
 
 ### Recorded results on the 40 supplied v1 intents
 
-| Metric | Local result |
-| --- | ---: |
-| Tasks passed | **39 / 40 (97.5%)** |
-| Detected constraint violations | 0 |
-| Mean MCP tool calls per task | 2.67 |
-| Mean chat latency per task | 235.6 ms |
-| LLM input / output tokens | 0 / 0 |
-| Estimated LLM cost | USD 0 |
+| Metric | [Local planner](evals/official-results.json) | [Gemini enabled](evals/gemini-local.json) |
+| --- | ---: | ---: |
+| Tasks passed | **39 / 40 (97.5%)** | **39 / 40 (97.5%)** |
+| Detected constraint violations | 0 | 0 |
+| Mean MCP tool calls per task | 2.67 | 2.67 |
+| Mean chat latency per task | 235.6 ms | 1,683.8 ms |
+| Reported LLM input / output tokens | 0 / 0 | 11,625 / 798 |
+| Estimated LLM cost | USD 0 | Unavailable without token prices |
 
-The [saved report](evals/official-results.json) uses the deterministic local planner, SQLite and in-process HTTP through the official MCP SDK. These are project measurements using the [local scoring adapter](evals/official.py). They exclude hosting costs, network latency, live Gemini calls and hidden grading tasks.
+Both runs used the [project scorer](evals/official.py) and SQLite. The local planner ran in process. The Gemini run used a temporary local HTTP server at revision `7845def` with real model requests. Gemini supplied 28 plans, 11 turns used the local fallback, and Genie handled one ambiguous request directly. The [earlier Render run](evals/render-check.json) scored 26/40 before the planner changes. Hosted performance can differ. These measurements exclude hidden grading tasks.
 
 Each case starts with a fresh profile and sends the supplied message unchanged. The runner checks streamed events, cart contents and order history. It never inserts a “yes”. Timing covers streamed chat turns, excluding setup and final inspection. Rejected calls count toward tool usage. Violations are counted once per category per task.
 
@@ -174,7 +174,15 @@ python -m evals.run --in-process --output evals/latest.json
 
 The first command after activation runs the contract and planner tests. The next checks all 3,000 dish IDs, restrictions, injected descriptions, quantity changes, swaps and checkout. The final command runs all 40 supplied requests against a temporary database. **It exits nonzero for any failed task**, including case 5. The saved report stays unchanged.
 
-To measure a running test service, use `python -m evals.run --url http://127.0.0.1:8000`. It creates disposable users on that service. To run the separate developer fixtures, use `python -m evals.run --in-process --file evals/practice.json`.
+To measure a running test service, use `python -m evals.run --url http://127.0.0.1:8000`. It creates disposable users on that service. With a configured Gemini key this can consume model quota. To run the separate developer fixtures, use `python -m evals.run --in-process --file evals/practice.json`.
+
+For a deployed simulator, set `BASE` to its HTTPS origin and run the following checks. The first stops at a preview. The second creates disposable profiles, places and cancels a simulated order, and checks the two approval stages, group access, all seven allergen categories and cart isolation.
+
+```bash
+BASE=https://twiggy-genie-odcn.onrender.com
+python -m scripts.mcp_smoke --url "$BASE" --city Bengaluru
+python -m scripts.mcp_edges --url "$BASE"
+```
 
 ## Configuration
 
