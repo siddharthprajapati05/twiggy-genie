@@ -19,9 +19,9 @@ class Plan(BaseModel):
     quantity: int = Field(1, ge=1, le=50)
     diet: Diet | None = None
     allergens: list[str] = Field(default_factory=list, max_length=30)
-    budget: float | None = Field(None, gt=0)
-    max_price: float | None = Field(None, gt=0)
-    max_eta: int | None = Field(None, ge=1)
+    budget: float | None = Field(None, gt=0, le=1_000_000)
+    max_price: float | None = Field(None, gt=0, le=1_000_000)
+    max_eta: int | None = Field(None, ge=1, le=1440)
     min_spice: int = Field(0, ge=0, le=5)
     max_spice: int = Field(5, ge=0, le=5)
     min_rating: float = Field(0, ge=0, le=5)
@@ -74,15 +74,18 @@ def local(text):
     )
     if m:
         p.budget = float(m[1] or m[2])
+        t = t[:m.start()] + " " + t[m.end():]
     m = re.search(r"(\d+)\s*(?:min|minute)", t)
     if m:
         p.max_eta = int(m[1])
+        t = t[:m.start()] + " " + t[m.end():]
     m = re.search(
         r"(?:rated|rating|stars?)\s*(?:above|over|at least)?\s*([1-5](?:\.\d+)?)|([1-5](?:\.\d+)?)\+?\s*stars?",
         t,
     )
     if m:
         p.min_rating = float(m[1] or m[2])
+        t = t[:m.start()] + " " + t[m.end():]
     if "jain" in t:
         p.diet = "jain"
     elif "eggetarian" in t:
@@ -115,12 +118,10 @@ def local(text):
                     t = re.sub(r"\b" + word + r"\b", " ", t)
     t = re.sub(r"\b(do (?:not|you)|kar do|de do)\b", "", t)
     q = re.search(
-        r"\b(one|two|three|four|five|ek|do|teen|double|[1-9]\d?)\b(?!\s*(?:min|rupees|rs|ke andar|stars?))",
+        r"\b(one|two|three|four|five|ek|do|teen|double|\d+)\b(?!\s*(?:min|rupees|rs|ke andar|stars?|\.\d))",
         t,
     )
-    if q and not re.search(
-        r"(?:₹|rs|under|within|budget|rating|rated)\s*$", t[: q.start()]
-    ):
+    if q:
         p.quantity = NUM[q[1]] if q[1] in NUM else int(q[1])
     key = t
     if re.search(
@@ -160,7 +161,7 @@ def local(text):
         p.query = m[1].removesuffix("s") if m[1] == "peanuts" else m[1]
         if p.query == "breakfast":
             p.query = "dosa"
-    if p.action == "remove":
+    if p.action in ("set", "remove"):
         p.target = p.query
     if p.action == "set" and not q:
         p.action = "clarify"
@@ -186,13 +187,10 @@ def reconcile(text: str, base: Plan, proposal: Plan) -> Plan:
     """Preserve explicit edits and restrictions while accepting new vocabulary."""
     result = proposal.model_copy()
     words = set(re.findall(r"\w+", text.casefold()))
-    if base.action != "clarify":
-        if base.action != "add" or (
-            (base.query or base.restaurant or words & {"add", "order", "get", "lunch", "dinner", "food", "meal"})
-            and not text.rstrip().endswith("?")
-            and not words & {"could", "would", "should", "available", "possible", "or"}
-        ):
-            result.action = base.action
+    request = base.query or base.restaurant or words & {"add", "order", "get", "lunch", "dinner", "food", "meal"}
+    question = text.rstrip().endswith("?") or words & {"could", "would", "should", "available", "possible", "or"}
+    if base.action not in ("add", "clarify") or (base.action == "add" and request and not question):
+        result.action = base.action
     if base.query:
         result.query = base.query
     elif set(re.findall(r"\w+", result.query.casefold())) <= {
@@ -202,7 +200,10 @@ def reconcile(text: str, base: Plan, proposal: Plan) -> Plan:
         "kuch", "khana", "bina", "moongfali", "options", "snacks",
     }:
         result.query = ""
-    if base.action in ("set", "swap", "remove"):
+    if base.action == "set":
+        # A pronoun must not silently select a line from a multi-dish cart.
+        result.target = base.target
+    elif base.action in ("swap", "remove"):
         result.target = base.target or result.target
     if base.action == "clarify" and not result.query and result.action in ("add", "suggest"):
         result.action = "clarify"
@@ -291,6 +292,11 @@ async def select_model(client):
 
 async def plan(text, prior):
     base = local(text)
+    # Revalidate fields assigned during parsing, including zero or excessive limits.
+    try:
+        Plan.model_validate(base.model_dump())
+    except ValidationError:
+        return Plan(action="clarify"), {"planner": "local", "input": 0, "output": 0}
     # A bare preference such as "something nice" has no actionable constraints.
     vague = re.fullmatch(
         r"(?:i(?:'m| am) hungry|(?:order |get me )?(?:something|anything)"

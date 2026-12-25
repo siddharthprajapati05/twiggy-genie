@@ -49,6 +49,31 @@ def check(h):
     assert not h.get("/api/cart").json()["items"]
     print("Passed v1 injection exclusion, tree nut, diet and closed-venue checks")
 
+    login(budget=1000, allergens=["peanuts"])
+    vague = turn("Something nice")
+    assert not vague.get("options") and not vague.get("preview")
+    assert "".join(d["text"] for d in vague["delta"]).count("?") == 1
+    added = turn("Add one Mysore Masala Dosa to my cart under ₹300, no peanuts")
+    line = added["cart"][-1]["items"][0]
+    assert "Mysore Masala Dosa" in line["name"] and line["price"] <= 300
+    assert "peanut" not in line["allergens"] and not orders()
+    assert "preview" in turn("No, review cart")
+    assert "order" not in turn("no") and not orders()
+    login(allergens=["peanuts"])
+    choices = turn("Kuch teekha veg dikhao 300 ke andar, bina moongfali")["options"][0]
+    assert choices and all(
+        d["price"] <= 300 and d["spice_level"] >= 3 and d["diet"] == "veg"
+        and "peanut" not in d["allergens"] for d in choices
+    )
+    login(budget=1000)
+    for dish_id in ("D0005", "D0008"):
+        h.post("/api/cart/items", json={"dish_id": dish_id}).raise_for_status()
+    ambiguous = turn("Make it two")
+    assert "preview" not in ambiguous and all(
+        line["quantity"] == 1 for line in ambiguous["cart"][-1]["items"]
+    )
+    print("Passed clarification, add-to-cart, Hinglish filters and ambiguous edits")
+
     login(city="Delhi", budget=500, allergens=["peanuts"])
     # Keep meal-time ranking stable so the first choice leaves room for sides.
     with patch("app.agent.time", wraps=time) as clock:
